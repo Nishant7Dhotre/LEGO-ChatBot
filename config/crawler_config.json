@@ -1,0 +1,31 @@
+{
+  "base_url": "https://www.lego.com",
+  "region": "en-us",
+  "allowed_paths_in_region": [
+    "/products/",
+    "/themes/",
+    "/service/",
+    "/about-us/",
+    "/legal-notice/"
+  ],
+  "selectors": {
+    "product_name": ["[data-test='product-overview-name']"],
+    "product_price": ["[data-test='product-price-actual-value']", "[data-test='product-price'] > span:not([class])"],
+    "pieces": ["[data-test='product-overview-piece-count']"],
+    "age_range": ["[data-test='product-overview-age-range']"],
+    "availability": ["[data-test='product-inventory-status']"],
+    "customer_rating": ["[data-test='ratings-stars'] .rating-value", "[data-test='ratings-stars']"],
+    "product_theme": ["[data-test='product-flag']"]
+  },
+  "timeouts": {
+    "navigation": 60000,
+    "dynamic_content": 3000
+  },
+  "concurrency": 10,
+  "max_pages": 10000,
+  "log_file": "logs/crawler.log",
+  "seed_urls": [
+    "https://www.lego.com/en-us/themes",
+    "https://www.lego.com/en-us/service"
+  ]
+}

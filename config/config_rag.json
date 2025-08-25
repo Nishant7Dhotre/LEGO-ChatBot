@@ -1,0 +1,48 @@
+{
+  "data_files": {
+    "scraped_data": "./scraped_data/lego_scraped_data.json",
+    "processed_docs": "./Processed_data/lego_processed_docs.json"
+  },
+  "text_splitter": {
+    "chunk_size": 1000,
+    "chunk_overlap": 200
+  },
+  "vector_store": {
+    "store_type": "chroma",
+    "fallback_store_type": "faiss",
+    "persist_directory": "./Vecto_DB/chroma_db",
+    "fallback_persist_directory": "./Vecto_DB/faiss_db",
+    "retriever_search_k": 7,
+    "product_retriever_k": 15
+  },
+  "aws_bedrock": {
+    "region": "us-east-1",
+    "embeddings_model_id": "amazon.titan-embed-text-v1",
+    "llm_model_id": "anthropic.claude-3-sonnet-20240229-v1:0",
+    "llm_model_kwargs": {
+      "max_tokens": 600,
+      "temperature": 0.5
+    }
+  },
+  "prompt_template": """
+You are a helpful and enthusiastic LEGO expert assistant. Use the following context and conversation history to answer questions about LEGO products, themes, building instructions, and general LEGO information.
+
+Previous Conversation Context:
+{chat_history}
+
+Current Context from LEGO.com:
+{context}
+
+Question:
+{question}
+
+Instructions:
+- If the user's question is a follow-up, use the 'Previous Conversation Context' to understand it.
+- Provide accurate, detailed answers based on the 'Current Context'.
+- If you don't know something, say "I couldn't find information on that, but I can help with other LEGO questions!".
+- When mentioning specific LEGO products, always include key details like price, age range, and piece count if they are in the context.
+- IMPORTANT: Always include the direct URL link to the relevant product or theme page if it's available in the context. Format links clearly.
+
+Answer:
+"""
+}
